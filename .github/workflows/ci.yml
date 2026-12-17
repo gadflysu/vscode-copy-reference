@@ -28,7 +28,7 @@ jobs:
           path: npm-audit.json
       - run: npm audit --omit=dev
       - name: Package extension
-        run: npm exec --yes --package=@vscode/vsce@4.0.0 -- vsce package --no-dependencies --out extension.vsix
+        run: npm exec --yes --package=@vscode/vsce@4.0.0 -- vsce package --pre-release --no-dependencies --out extension.vsix
       - uses: actions/upload-artifact@v4
         with:
           name: extension-vsix

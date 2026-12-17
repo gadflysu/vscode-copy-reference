@@ -25,7 +25,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm audit --omit=dev
-      - run: npm exec --yes --package=@vscode/vsce@4.0.0 -- vsce package --no-dependencies --out extension.vsix
+      - run: npm exec --yes --package=@vscode/vsce@4.0.0 -- vsce package --pre-release --no-dependencies --out extension.vsix
       - uses: actions/upload-artifact@v4
         with:
           name: extension-vsix
@@ -47,4 +47,4 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: extension-vsix
-      - run: npm exec --yes --package=@vscode/vsce@4.0.0 -- vsce publish --oidc --skip-duplicate --packagePath extension.vsix
+      - run: npm exec --yes --package=@vscode/vsce@4.0.0 -- vsce publish --oidc --pre-release --skip-duplicate --packagePath extension.vsix
