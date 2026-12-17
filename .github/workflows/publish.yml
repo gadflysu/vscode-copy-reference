@@ -1,11 +1,8 @@
 name: Publish to VS Code Marketplace
 on:
+  push:
+    branches: [master]
   workflow_dispatch:
-    inputs:
-      version:
-        description: Exact package.json version to publish
-        required: true
-        type: string
 
 permissions:
   contents: read
@@ -17,7 +14,7 @@ concurrency:
 jobs:
   build:
     name: Test and package
-    if: github.ref == 'refs/heads/master'
+    if: github.repository == 'gadflysu/vscode-copy-reference' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -25,10 +22,6 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-      - name: Verify release version
-        env:
-          RELEASE_VERSION: ${{ inputs.version }}
-        run: node -e 'if (require("./package.json").version !== process.env.RELEASE_VERSION) process.exit(1)'
       - run: npm ci
       - run: npm test
       - run: npm audit --omit=dev
@@ -54,4 +47,4 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: extension-vsix
-      - run: npm exec --yes --package=@vscode/vsce@4.0.0 -- vsce publish --oidc --packagePath extension.vsix
+      - run: npm exec --yes --package=@vscode/vsce@4.0.0 -- vsce publish --oidc --skip-duplicate --packagePath extension.vsix
