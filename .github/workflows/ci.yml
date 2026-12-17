@@ -35,7 +35,7 @@ jobs:
         run: |
           flags=()
           if [[ "$CHANNEL" == prerelease ]]; then flags+=(--pre-release); fi
-          npm exec --yes --package=@vscode/vsce@4.0.0 -- vsce package "${flags[@]}" --no-dependencies --out extension.vsix
+          npm exec --yes --package=@vscode/vsce@4.1.1 -- vsce package "${flags[@]}" --no-dependencies --out extension.vsix
       - uses: actions/upload-artifact@v4
         with:
           name: extension-vsix
