@@ -1,6 +1,6 @@
 # Change Log
 
-### 1.2.1
+### 1.3.0 (Pre-release)
 
 - Fix inconsistent one-based line numbering across reference formats.
 - Add command-level regression tests and CI.

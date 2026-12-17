@@ -13,3 +13,5 @@ vsc-extension-quickstart.md
 test/**
 *.vsix
 npm-audit.json
+
+scripts/**

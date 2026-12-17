@@ -27,8 +27,15 @@ jobs:
           name: npm-audit
           path: npm-audit.json
       - run: npm audit --omit=dev
+      - id: plan
+        run: node scripts/release-plan.cjs ci
       - name: Package extension
-        run: npm exec --yes --package=@vscode/vsce@4.0.0 -- vsce package --no-dependencies --out extension.vsix
+        env:
+          CHANNEL: ${{ steps.plan.outputs.channel }}
+        run: |
+          flags=()
+          if [[ "$CHANNEL" == prerelease ]]; then flags+=(--pre-release); fi
+          npm exec --yes --package=@vscode/vsce@4.0.0 -- vsce package "${flags[@]}" --no-dependencies --out extension.vsix
       - uses: actions/upload-artifact@v4
         with:
           name: extension-vsix
