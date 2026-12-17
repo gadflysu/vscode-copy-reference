@@ -27,13 +27,14 @@ export function activate(context: vscode.ExtensionContext) {
     const relativePath = normalizePath(context.filePath.replace(context.root, ''))
 
     const template = getTemplate()
+    const line = context.line + 1
 
     if (!context.selection.isEmpty) {
       const selectedText = getSelection(context.selection, context.editor)
       const ext = extname(context.filePath).substring(1)
-      vscode.env.clipboard.writeText(template.block(context.projectName, relativePath, context.line + 1, ext, selectedText))
+      vscode.env.clipboard.writeText(template.block(context.projectName, relativePath, line, ext, selectedText))
     } else {
-      vscode.env.clipboard.writeText(template.simple(context.projectName, relativePath, context.line))
+      vscode.env.clipboard.writeText(template.simple(context.projectName, relativePath, line))
     }
 
     showConfirmation()
