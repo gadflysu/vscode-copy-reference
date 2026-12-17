@@ -63,3 +63,9 @@ Added plain text reference format
 ### 1.0.0
 
 Initial release of **Reference**
+
+## Release policy
+
+- Odd minor versions (e.g. 1.3.0, 1.3.1) are automatically published as pre-releases on master after tests and packaging succeed. Repeated versions are skipped; bump the manifest and lockfile versions to publish a new one.
+- Even minor versions (e.g. 1.4.0) are stable releases. A push never publishes them. Maintainers must explicitly dispatch `publish.yml` on master with the exact manifest version.
+- Failed automatic publications can be retried using GitHub Actions re-run. All releases use the same OIDC workflow and marketplace environment.
