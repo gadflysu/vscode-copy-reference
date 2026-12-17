@@ -30,7 +30,12 @@
             "Plain Text",
             "Custom"
           ],
-          "description": "The default format the reference will we copied in."
+          "description": "Controls the format of copied references.",
+          "markdownEnumDescriptions": [
+            "Copies a Markdown reference with inline code formatting. Example: `` `my-project/src/main.c:42` ``. With selected code, appends a fenced code block.",
+            "Copies a plain text reference. Example: `my-project/src/main.c:42`. With selected code, appends the code as plain text.",
+            "Uses your own templates: `#copy-reference.customSimple#` and `#copy-reference.customBlock#`. For example, the template `{path}:{line}` produces `src/main.c:42`."
+          ]
         },
         "copy-reference.customBlock": {
           "type": "string",
