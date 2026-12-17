@@ -1,6 +1,6 @@
 # Reference (Maintained Fork)
 
-An independently maintained fork of [Otard95/vscode-copy-reference](https://github.com/Otard95/vscode-copy-reference), originally created by Stian Myklebostad and distributed under the MIT license. This edition uses the publisher ID `gadflysu`. Disable or uninstall the original extension before enabling this fork to avoid duplicate command registrations. Existing `copy-reference.*` settings and command IDs are retained.
+An independently maintained fork of [Otard95/vscode-copy-reference](https://github.com/Otard95/vscode-copy-reference), originally created by Stian Myklebostad and distributed under the MIT license. This edition uses the extension ID `gadflysu.copy-reference-maintained`. Disable or uninstall the original extension before enabling this fork to avoid duplicate command registrations. Existing `copy-reference.*` settings and command IDs are retained.
 
 The initial independent release is published to the Marketplace pre-release channel for real-world validation. It requires VS Code 1.63 or later.
 
@@ -66,6 +66,7 @@ Initial release of **Reference**
 
 ## Release policy
 
-- Odd minor versions (e.g. 1.3.0, 1.3.1) are automatically published as pre-releases on master after tests and packaging succeed. Repeated versions are skipped; bump the manifest and lockfile versions to publish a new one.
+- Odd minor versions use a base manifest such as 1.3.0 (patch must remain zero). On each master publish run, the workflow stamps the patch with its monotonically increasing GitHub Actions run number, e.g. 1.3.5. Rerunning the same workflow run keeps the same version; the Marketplace duplicate check remains enabled. Advance the minor version for a new pre-release series.
 - Even minor versions (e.g. 1.4.0) are stable releases. A push never publishes them. Maintainers must explicitly dispatch `publish.yml` on master with the exact manifest version.
+- Every packaged build contains build-info.json with the full source commit SHA, short SHA, workflow name and run identifiers. CI and publish workflows have separate run counters; only the publish workflow submits to Marketplace.
 - Failed automatic publications can be retried using GitHub Actions re-run. All releases use the same OIDC workflow and marketplace environment.

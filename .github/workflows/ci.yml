@@ -18,6 +18,12 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - id: plan
+        run: node scripts/release-plan.cjs ci
+      - name: Stamp CI build version and commit
+        env:
+          CHANNEL: ${{ steps.plan.outputs.channel }}
+        run: node scripts/stamp-build.cjs "$CHANNEL"
       - run: npm ci
       - run: npm test
       - name: Report development dependency audit
@@ -27,8 +33,6 @@ jobs:
           name: npm-audit
           path: npm-audit.json
       - run: npm audit --omit=dev
-      - id: plan
-        run: node scripts/release-plan.cjs ci
       - name: Package extension
         env:
           CHANNEL: ${{ steps.plan.outputs.channel }}

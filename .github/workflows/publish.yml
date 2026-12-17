@@ -45,6 +45,11 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - name: Stamp release version and commit
+        id: stamp
+        env:
+          CHANNEL: ${{ needs.plan.outputs.channel }}
+        run: node scripts/stamp-build.cjs "$CHANNEL"
       - run: npm ci
       - run: npm test
       - run: npm audit --omit=dev
@@ -60,6 +65,7 @@ jobs:
           name: extension-vsix
           path: extension.vsix
           if-no-files-found: error
+          overwrite: true
 
   publish:
     name: Publish tested VSIX
