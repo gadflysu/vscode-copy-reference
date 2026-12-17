@@ -1,6 +1,6 @@
 {
   "name": "copy-reference-maintained",
-  "displayName": "RIP Copy Reference",
+  "displayName": "Copy Reference",
   "publisher": "gadflysu",
   "description": "Generate and copy a reference to a piece of code.",
   "version": "1.3.0",
