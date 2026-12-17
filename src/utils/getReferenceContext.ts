@@ -43,7 +43,7 @@ const getReferenceContext = (): ReferenceContext | undefined => {
       ).then(
         res => !!res && vscode.commands.executeCommand(
           'vscode.open',
-          vscode.Uri.parse('https://github.com/Otard95/vscode-copy-reference/issues')
+          vscode.Uri.parse('https://github.com/gadflysu/vscode-copy-reference/issues')
         )
       )
     lastFailed = Date.now()

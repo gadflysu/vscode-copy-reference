@@ -13,10 +13,23 @@ jobs:
     name: Build and regression tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Report development dependency audit
+        run: npm audit --json > npm-audit.json || test -s npm-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-audit
+          path: npm-audit.json
+      - run: npm audit --omit=dev
+      - name: Package extension
+        run: npm exec --yes --package=@vscode/vsce@4.0.0 -- vsce package --no-dependencies --out extension.vsix
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extension-vsix
+          path: extension.vsix

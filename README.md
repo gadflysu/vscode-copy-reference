@@ -1,4 +1,6 @@
-# Reference
+# Reference (Maintained Fork)
+
+An independently maintained fork of [Otard95/vscode-copy-reference](https://github.com/Otard95/vscode-copy-reference), originally created by Stian Myklebostad and distributed under the MIT license. This edition uses the publisher ID `gadflysu`. Disable or uninstall the original extension before enabling this fork to avoid duplicate command registrations. Existing `copy-reference.*` settings and command IDs are retained.
 
 Reference adds just one command, **Copy Reference**, which you can access through the command pallet or the right click context menu in editor.
 
@@ -43,6 +45,10 @@ for things like the files path, project name, etc.
  - None so far.
 
 ## Release Notes
+
+### 1.2.1
+
+Normalize line numbering across all reference formats. Add regression tests.
 
 ### 1.2.0
 

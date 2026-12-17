@@ -1,5 +1,11 @@
 # Change Log
 
+### 1.2.1
+
+- Fix inconsistent one-based line numbering across reference formats.
+- Add command-level regression tests and CI.
+- Publish as an independent MIT-licensed maintained fork under `gadflysu`.
+
 ### 1.2.0
 
 Added custom formats and option to disable copy confirmation.
