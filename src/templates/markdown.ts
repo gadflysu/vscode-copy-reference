@@ -12,4 +12,4 @@ export const simple: TemplateSimpleFn = (
   projectName: string,
   relativePath: string,
   line: number
-) => `\`${projectName}/${relativePath}:${line + 1}\``
+) => `\`${projectName}/${relativePath}:${line}\``
